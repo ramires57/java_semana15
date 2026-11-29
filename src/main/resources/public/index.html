@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09090b">
+  <meta name="description" content="Practica 20 ejercicios de recursividad con soluciones ejecutables en Java.">
+  <title>Laboratorio Recursivo — Java</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js?v=2" defer></script>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="Laboratorio Recursivo, inicio">
+        <span class="brand-mark">R</span>
+        <span>laboratorio<span class="brand-light">.recursivo</span></span>
+      </a>
+      <div class="side-label">APRENDIZAJE</div>
+      <nav class="nav-list" aria-label="Navegación principal">
+        <a class="nav-link active" href="#ejercicios"><span class="nav-icon">01</span> Ejercicios</a>
+        <a class="nav-link" href="#como-funciona"><span class="nav-icon">02</span> Recursividad</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="status-dot"></div>
+        <div><strong>Java 17</strong><small>Motor de ejercicios</small></div>
+      </div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <span>Laboratorio <span class="muted">/</span> Recursividad</span>
+        <span class="topbar-tag"><span class="live-dot"></span> ENTORNO INTERACTIVO</span>
+      </header>
+
+      <section class="exercise-section" id="ejercicios">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">CATÁLOGO</div>
+            <h2>Elige tu ejercicio</h2>
+          </div>
+          <label class="search-wrap">
+            <span aria-hidden="true">⌕</span>
+            <input id="search" type="search" placeholder="Buscar ejercicio..." autocomplete="off">
+            <kbd>/</kbd>
+          </label>
+        </div>
+        <div class="exercise-grid" id="exercise-grid"></div>
+        <p class="empty-state" id="empty-state" hidden>No hay ejercicios que coincidan con tu búsqueda.</p>
+      </section>
+
+      <section class="concept" id="como-funciona">
+        <div class="concept-index">01 / CONCEPTO</div>
+        <div>
+          <h2>¿Qué es la recursividad?</h2>
+          <p>Una función recursiva se llama a sí misma para resolver versiones más pequeñas del mismo problema. Cada solución necesita un <strong>caso base</strong> que detenga las llamadas y un <strong>caso recursivo</strong> que acerque el problema a ese final.</p>
+        </div>
+        <div class="concept-code"><span class="code-muted">// patrón esencial</span><br><span class="code-purple">resultado</span> resolver(<span class="code-orange">problema</span>) {<br>&nbsp;&nbsp;<span class="code-purple">si</span> (casoBase) <span class="code-purple">retornar</span> respuesta;<br>&nbsp;&nbsp;<span class="code-purple">retornar</span> resolver(problemaMenor);<br>}</div>
+      </section>
+
+      <footer>
+        <span>LABORATORIO RECURSIVO</span>
+        <span>Hecho para practicar Java</span>
+      </footer>
+    </main>
+  </div>
+
+  <dialog id="exercise-dialog" class="exercise-dialog">
+    <div class="dialog-top">
+      <span class="dialog-category" id="dialog-category"></span>
+      <button class="icon-button" id="close-dialog" aria-label="Cerrar">×</button>
+    </div>
+    <div class="dialog-content">
+      <div class="dialog-number" id="dialog-number"></div>
+      <h2 id="dialog-title"></h2>
+      <p class="dialog-description" id="dialog-description"></p>
+      <div class="dialog-columns">
+        <form id="exercise-form">
+          <label class="field-label" id="field-label" for="exercise-input"></label>
+          <textarea id="exercise-input" rows="3" required></textarea>
+          <label class="field-label secondary-label" id="second-label" for="second-input" hidden></label>
+          <input id="second-input" type="number" hidden>
+          <p class="input-hint" id="input-hint"></p>
+          <button class="run-button" type="submit"><span>Ejecutar ejercicio</span><span aria-hidden="true">↗</span></button>
+          <p class="form-error" id="form-error" role="alert" hidden></p>
+        </form>
+        <div class="result-panel">
+          <div class="panel-label"><span>RESULTADO</span><span class="result-state" id="result-state">EN ESPERA</span></div>
+          <pre id="result-output">Ingresa los datos y ejecuta el ejercicio para ver el resultado.</pre>
+        </div>
+      </div>
+      <div class="solution-panel">
+        <div class="panel-label"><span>IDEA RECURSIVA EN JAVA</span><span>JAVA</span></div>
+        <pre><code id="solution-code"></code></pre>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
